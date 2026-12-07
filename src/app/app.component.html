@@ -1,1 +1,13 @@
-<router-outlet></router-outlet>
+<header class="cabecalho">
+  <div class="container">
+    <h1>PetStay</h1>
+    <nav>
+      <a routerLink="/reservas" routerLinkActive="ativo">Reservas</a>
+      <a routerLink="/pets" routerLinkActive="ativo">Pets</a>
+    </nav>
+  </div>
+</header>
+
+<main class="container mt-4">
+  <router-outlet></router-outlet>
+</main>

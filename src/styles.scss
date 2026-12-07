@@ -1,5 +1,12 @@
+@import url("https://fonts.googleapis.com/css2?family=Nunito+Sans:wght@400;600;700;800&display=swap");
 @import "bootstrap/dist/css/bootstrap.min";
 @import "primeicons/primeicons";
 @import "primeng/resources/themes/lara-light-green/theme";
 @import "primeng/resources/primeng.min";
 @import "ngx-toastr/toastr";
+
+body {
+  background-color: #f4f8f7;
+  color: #10302d;
+  font-family: "Nunito Sans", sans-serif;
+}

@@ -10,10 +10,14 @@ import { ToastrModule } from 'ngx-toastr';
 
 import { AppRoutingModule } from './app-routing.module';
 import { AppComponent } from './app.component';
+import { PetsComponent } from './pages/pets/pets.component';
+import { ReservasComponent } from './pages/reservas/reservas.component';
 
 @NgModule({
   declarations: [
-    AppComponent
+    AppComponent,
+    PetsComponent,
+    ReservasComponent
   ],
   imports: [
     BrowserModule,
