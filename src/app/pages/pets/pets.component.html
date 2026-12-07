@@ -1,1 +1,54 @@
-<p>pets works!</p>
+<div class="row">
+  <div class="col-md-4">
+    <form class="painel" [formGroup]="formPet" (ngSubmit)="salvarPet()">
+      <h2>Novo pet</h2>  
+      <div class="campo">
+        <label for="nome">Nome do pet</label>
+        <input id="nome" pInputText formControlName="nome" />
+        <small class="p-error" *ngIf="campoInvalido('nome')">Informe o nome (2 a 60 caracteres).</small>
+      </div>
+
+      <div class="campo">
+        <label>Espécie</label>
+        <p-dropdown formControlName="especie" [options]="listaEspecies" optionLabel="label" optionValue="value"
+          placeholder="Selecione" [style]="{ width: '100%' }" (onChange)="atualizarValidacaoPorte()">
+        </p-dropdown>
+        <small class="p-error" *ngIf="campoInvalido('especie')">Selecione a espécie.</small>
+      </div>
+
+      <div class="campo" *ngIf="formPet.controls.especie.value === 'CAO'">
+        <label>Porte</label>
+        <p-dropdown formControlName="porte" [options]="listaPortes" optionLabel="label" optionValue="value"
+          placeholder="Selecione" [style]="{ width: '100%' }">
+        </p-dropdown>
+        <small class="p-error" *ngIf="campoInvalido('porte')">Informe o porte do cão.</small>
+      </div>
+
+      <div class="campo">
+        <label for="dataNascimento">Data de nascimento</label>
+        <input id="dataNascimento" type="date" pInputText formControlName="dataNascimento" />
+        <small class="p-error" *ngIf="campoInvalido('dataNascimento')">Informe a data de nascimento.</small>
+      </div>
+
+      <div class="campo">
+        <label for="validadeVacina">Vacina válida até</label>
+        <input id="validadeVacina" type="date" pInputText formControlName="validadeVacina" />
+        <small class="p-error" *ngIf="campoInvalido('validadeVacina')">Informe a validade da vacina.</small>
+      </div>
+
+      <div class="campo">
+        <label for="nomeTutor">Nome do tutor</label>
+        <input id="nomeTutor" pInputText formControlName="nomeTutor" />
+        <small class="p-error" *ngIf="campoInvalido('nomeTutor')">Informe o nome do tutor (2 a 60 caracteres).</small>
+      </div>
+
+      <div class="campo">
+        <label for="telefoneTutor">Telefone do tutor</label>
+        <input id="telefoneTutor" pInputText formControlName="telefoneTutor" placeholder="(61) 99999-0000" />
+        <small class="p-error" *ngIf="campoInvalido('telefoneTutor')">Informe DDD + número (10 ou 11 dígitos).</small>
+      </div>
+
+      <button pButton type="submit" label="Cadastrar pet"></button>
+    </form>
+  </div>
+</div>

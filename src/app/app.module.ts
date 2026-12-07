@@ -3,8 +3,6 @@ import { BrowserModule } from '@angular/platform-browser';
 import { registerLocaleData } from '@angular/common';
 import localePt from '@angular/common/locales/pt';
 
-registerLocaleData(localePt);
-
 import { BrowserAnimationsModule } from '@angular/platform-browser/animations';
 import { ToastrModule } from 'ngx-toastr';
 
@@ -12,6 +10,14 @@ import { AppRoutingModule } from './app-routing.module';
 import { AppComponent } from './app.component';
 import { PetsComponent } from './pages/pets/pets.component';
 import { ReservasComponent } from './pages/reservas/reservas.component';
+
+import { ReactiveFormsModule } from '@angular/forms';
+import { InputTextModule } from 'primeng/inputtext';
+import { DropdownModule } from 'primeng/dropdown';
+import { ButtonModule } from 'primeng/button';
+
+
+registerLocaleData(localePt);
 
 @NgModule({
   declarations: [
@@ -28,7 +34,11 @@ import { ReservasComponent } from './pages/reservas/reservas.component';
       progressBar: true,
       progressAnimation: 'increasing',
       preventDuplicates: true
-    })
+    }),
+    ReactiveFormsModule,
+    InputTextModule,
+    DropdownModule,
+    ButtonModule
   ],
   providers: [
     { provide: LOCALE_ID, useValue: 'pt-BR' },
