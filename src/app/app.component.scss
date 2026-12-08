@@ -1,24 +1,17 @@
 .cabecalho {
   background-color: #0f4f49;
   color: #fff;
-  padding-top: 18px;
-
-  .container {
-    width: 87%;
-    max-width: 1720px;
-    padding: 0;
-  }
+  padding-top: 22px;
 
   h1 {
     font-size: 44px;
     font-weight: 800;
     letter-spacing: -0.88px;
     margin: 0;
-    line-height: 1.2;
   }
 
   nav {
-    margin-top: 15px;
+    margin-top: 18px;
   }
 
   nav a {
@@ -36,11 +29,6 @@
   }
 }
 
-main.container {
-  width: 82%;
-  max-width: 1680px;
-}
-
-form.painel {
-  max-width: 340px;
+main {
+  padding-bottom: 48px;
 }

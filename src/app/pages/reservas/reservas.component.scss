@@ -1,0 +1,42 @@
+.filtro {
+  display: flex;
+  gap: 4px;
+  padding: 4px;
+  background-color: #eef5f3;
+  border-radius: 10px;
+
+  button {
+    padding: 4px 14px;
+    border: none;
+    border-radius: 9px;
+    background: transparent;
+    color: #536864;
+    font-size: 14px;
+    font-weight: 700;
+  }
+
+  button.ativo {
+    background-color: #fff;
+    color: #10302d;
+    box-shadow: 0 1px 3px rgba(16, 48, 45, 0.15);
+  }
+}
+
+.valor {
+  text-align: right;
+}
+
+.etiqueta {
+  display: inline-block;
+  padding: 2px 10px;
+  border-radius: 999px;
+  background-color: rgba(15, 118, 110, 0.15);
+  color: #0f766e;
+  font-size: 13px;
+  font-weight: 700;
+}
+
+.etiqueta.cancelada {
+  background-color: rgba(83, 104, 100, 0.16);
+  color: #536864;
+}

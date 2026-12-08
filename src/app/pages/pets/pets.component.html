@@ -1,54 +1,113 @@
-<div class="row">
-  <div class="col-md-4">
-    <form class="painel" [formGroup]="formPet" (ngSubmit)="salvarPet()">
-      <h2>Novo pet</h2>  
-      <div class="campo">
-        <label for="nome">Nome do pet</label>
-        <input id="nome" pInputText formControlName="nome" />
-        <small class="p-error" *ngIf="campoInvalido('nome')">Informe o nome (2 a 60 caracteres).</small>
-      </div>
+<div class="grade">
+  <form class="painel" [formGroup]="formPet" (ngSubmit)="salvarPet()">
+    <h2>{{ idPetEmEdicao ? 'Editar pet' : 'Novo pet' }}</h2>
 
-      <div class="campo">
-        <label>Espécie</label>
-        <p-dropdown formControlName="especie" [options]="listaEspecies" optionLabel="label" optionValue="value"
-          placeholder="Selecione" [style]="{ width: '100%' }" (onChange)="atualizarValidacaoPorte()">
-        </p-dropdown>
-        <small class="p-error" *ngIf="campoInvalido('especie')">Selecione a espécie.</small>
-      </div>
+    <div class="campo">
+      <label for="nome">Nome do pet</label>
+      <input id="nome" pInputText formControlName="nome" />
+      <small class="p-error" *ngIf="campoInvalido('nome')">Informe o nome (2 a 60 caracteres).</small>
+    </div>
 
-      <div class="campo" *ngIf="formPet.controls.especie.value === 'CAO'">
-        <label>Porte</label>
-        <p-dropdown formControlName="porte" [options]="listaPortes" optionLabel="label" optionValue="value"
-          placeholder="Selecione" [style]="{ width: '100%' }">
-        </p-dropdown>
-        <small class="p-error" *ngIf="campoInvalido('porte')">Informe o porte do cão.</small>
-      </div>
+    <div class="campo">
+      <label for="especie">Espécie</label>
+      <p-dropdown inputId="especie" formControlName="especie" [options]="listaEspecies" optionLabel="label"
+        optionValue="value" placeholder="Selecione" (onChange)="atualizarValidacaoPorte()">
+      </p-dropdown>
+      <small class="p-error" *ngIf="campoInvalido('especie')">Selecione a espécie.</small>
+    </div>
 
-      <div class="campo">
-        <label for="dataNascimento">Data de nascimento</label>
-        <input id="dataNascimento" type="date" pInputText formControlName="dataNascimento" />
-        <small class="p-error" *ngIf="campoInvalido('dataNascimento')">Informe a data de nascimento.</small>
-      </div>
+    <div class="campo" *ngIf="formPet.controls.especie.value === 'CAO'">
+      <label for="porte">Porte</label>
+      <p-dropdown inputId="porte" formControlName="porte" [options]="listaPortes" optionLabel="label"
+        optionValue="value" placeholder="Selecione">
+      </p-dropdown>
+      <small class="p-error" *ngIf="campoInvalido('porte')">Informe o porte do cão.</small>
+    </div>
 
-      <div class="campo">
-        <label for="validadeVacina">Vacina válida até</label>
-        <input id="validadeVacina" type="date" pInputText formControlName="validadeVacina" />
-        <small class="p-error" *ngIf="campoInvalido('validadeVacina')">Informe a validade da vacina.</small>
-      </div>
+    <div class="campo">
+      <label for="dataNascimento">Data de nascimento</label>
+      <p-calendar inputId="dataNascimento" formControlName="dataNascimento" dateFormat="dd/mm/yy"
+        [showIcon]="true" placeholder="dd/mm/aaaa"></p-calendar>
+      <small class="p-error" *ngIf="campoInvalido('dataNascimento')">Informe a data de nascimento.</small>
+    </div>
 
-      <div class="campo">
-        <label for="nomeTutor">Nome do tutor</label>
-        <input id="nomeTutor" pInputText formControlName="nomeTutor" />
-        <small class="p-error" *ngIf="campoInvalido('nomeTutor')">Informe o nome do tutor (2 a 60 caracteres).</small>
-      </div>
+    <div class="campo">
+      <label for="validadeVacina">Vacina válida até</label>
+      <p-calendar inputId="validadeVacina" formControlName="validadeVacina" dateFormat="dd/mm/yy"
+        [showIcon]="true" placeholder="dd/mm/aaaa"></p-calendar>
+      <small class="p-error" *ngIf="campoInvalido('validadeVacina')">Informe a validade da vacina.</small>
+    </div>
 
-      <div class="campo">
-        <label for="telefoneTutor">Telefone do tutor</label>
-        <input id="telefoneTutor" pInputText formControlName="telefoneTutor" placeholder="(61) 99999-0000" />
-        <small class="p-error" *ngIf="campoInvalido('telefoneTutor')">Informe DDD + número (10 ou 11 dígitos).</small>
-      </div>
+    <div class="campo">
+      <label for="nomeTutor">Nome do tutor</label>
+      <input id="nomeTutor" pInputText formControlName="nomeTutor" />
+      <small class="p-error" *ngIf="campoInvalido('nomeTutor')">Informe o nome do tutor (2 a 60 caracteres).</small>
+    </div>
 
-      <button pButton type="submit" label="Cadastrar pet"></button>
-    </form>
-  </div>
+    <div class="campo">
+      <label for="telefoneTutor">Telefone do tutor</label>
+      <input id="telefoneTutor" pInputText formControlName="telefoneTutor" placeholder="(61) 99999-0000" />
+      <small class="p-error" *ngIf="campoInvalido('telefoneTutor')">Informe DDD + número (10 ou 11 dígitos).</small>
+    </div>
+
+    <div class="botoes">
+      <button pButton type="submit" [label]="idPetEmEdicao ? 'Salvar alterações' : 'Cadastrar pet'"></button>
+      <button pButton type="button" class="botao-secundario" label="Cancelar edição" *ngIf="idPetEmEdicao"
+        (click)="limparFormulario()"></button>
+    </div>
+  </form>
+
+  <section class="painel">
+    <div class="cabecalho-painel">
+      <h2>Pets</h2>
+      <span class="dica">{{ listaPets.length }} {{ listaPets.length === 1 ? 'cadastrado' : 'cadastrados' }}</span>
+    </div>
+
+    <p-table [value]="listaPets" styleClass="tabela">
+      <ng-template pTemplate="header">
+        <tr>
+          <th>Pet</th>
+          <th>Nascimento</th>
+          <th>Vacina até</th>
+          <th>Tutor</th>
+          <th></th>
+        </tr>
+      </ng-template>
+      <ng-template pTemplate="body" let-pet>
+        <tr [class.destaque]="pet.id === idPetEmEdicao || pet.id === idPetConfirmandoExclusao">
+          <td>
+            <strong>{{ pet.nome }}</strong>
+            <small>{{ descreverEspecie(pet) }}</small>
+          </td>
+          <td class="sem-quebra">{{ pet.dataNascimento | date: 'dd/MM/yyyy' }}</td>
+          <td>
+            <span class="sem-quebra">{{ pet.validadeVacina | date: 'dd/MM/yyyy' }}</span>
+            <small class="alerta" *ngIf="alertaVacina(pet)">{{ alertaVacina(pet) }}</small>
+          </td>
+          <td>
+            {{ pet.nomeTutor }}
+            <small class="sem-quebra">{{ pet.telefoneTutor }}</small>
+          </td>
+          <td>
+            <div class="acoes" *ngIf="pet.id !== idPetConfirmandoExclusao">
+              <button pButton type="button" class="botao-mini" label="Editar" (click)="editarPet(pet)"></button>
+              <button pButton type="button" class="botao-mini perigo" label="Excluir" (click)="excluirPet(pet)"></button>
+            </div>
+            <div class="acoes" *ngIf="pet.id === idPetConfirmandoExclusao">
+              <span class="pergunta">Excluir {{ pet.nome }}?</span>
+              <button pButton type="button" class="botao-mini perigo" label="Sim, excluir"
+                (click)="confirmarExclusao(pet)"></button>
+              <button pButton type="button" class="botao-mini" label="Não" (click)="desistirDaExclusao()"></button>
+            </div>
+          </td>
+        </tr>
+      </ng-template>
+      <ng-template pTemplate="emptymessage">
+        <tr>
+          <td colspan="5" class="dica">Nenhum pet cadastrado.</td>
+        </tr>
+      </ng-template>
+    </p-table>
+  </section>
 </div>
+

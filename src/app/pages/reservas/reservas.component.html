@@ -1,1 +1,105 @@
-<p>reservas works!</p>
+<div class="grade">
+  <form class="painel" [formGroup]="formReserva" (ngSubmit)="salvarReserva()">
+    <h2>{{ reservaEmEdicao ? 'Editar reserva' : 'Nova reserva' }}</h2>
+
+    <div class="campo">
+      <label for="idPet">Pet</label>
+      <p-dropdown inputId="idPet" formControlName="idPet" [options]="opcoesPet" optionLabel="label"
+        optionValue="value" placeholder="Selecione" emptyMessage="Nenhum pet cadastrado">
+      </p-dropdown>
+      <small class="p-error" *ngIf="campoInvalido('idPet')">Selecione o pet.</small>
+    </div>
+
+    <div class="campo">
+      <label for="dataEntrada">Entrada</label>
+      <p-calendar inputId="dataEntrada" formControlName="dataEntrada" dateFormat="dd/mm/yy"
+        [showIcon]="true" placeholder="dd/mm/aaaa"></p-calendar>
+      <small class="p-error" *ngIf="campoInvalido('dataEntrada')">Informe a entrada.</small>
+    </div>
+
+    <div class="campo">
+      <label for="dataSaida">Saída</label>
+      <p-calendar inputId="dataSaida" formControlName="dataSaida" dateFormat="dd/mm/yy"
+        [showIcon]="true" placeholder="dd/mm/aaaa"></p-calendar>
+      <small class="p-error" *ngIf="campoInvalido('dataSaida')">Informe a saída.</small>
+      <small class="p-error" *ngIf="saidaAntesDaEntrada()">A saída deve ser depois da entrada.</small>
+    </div>
+
+    <div class="campo-checkbox">
+      <p-checkbox inputId="incluiBanho" formControlName="incluiBanho" [binary]="true"></p-checkbox>
+      <label for="incluiBanho">Incluir banho ({{ valorBanho | currency }})</label>
+    </div>
+
+    <div class="botoes">
+      <button pButton type="submit" [label]="reservaEmEdicao ? 'Salvar alterações' : 'Cadastrar reserva'"></button>
+      <button pButton type="button" class="botao-secundario" label="Cancelar edição" *ngIf="reservaEmEdicao"
+        (click)="limparFormulario()"></button>
+    </div>
+  </form>
+
+  <section class="painel">
+    <div class="cabecalho-painel">
+      <h2>Reservas</h2>
+      <div class="filtro">
+        <button type="button" *ngFor="let opcao of opcoesFiltro" [class.ativo]="filtroStatus === opcao.value"
+          (click)="filtrarPorStatus(opcao.value)">{{ opcao.label }}</button>
+      </div>
+    </div>
+
+    <p-table [value]="listaReservas" styleClass="tabela">
+      <ng-template pTemplate="header">
+        <tr>
+          <th>Pet</th>
+          <th>Período</th>
+          <th class="valor">Valor</th>
+          <th>Status</th>
+          <th></th>
+        </tr>
+      </ng-template>
+      <ng-template pTemplate="body" let-reserva>
+        <tr [class.destaque]="reserva.id === reservaEmEdicao?.id || reserva.id === idReservaConfirmandoCancelamento">
+          <td>
+            <strong>{{ nomeDoPet(reserva) }}</strong>
+            <small>{{ especieDoPet(reserva) }}</small>
+          </td>
+          <td>
+            <span class="sem-quebra">
+              {{ reserva.dataEntrada | date: 'dd/MM/yyyy' }} a {{ reserva.dataSaida | date: 'dd/MM/yyyy' }}
+            </span>
+            <small>{{ descreverEstadia(reserva) }}</small>
+          </td>
+          <td class="valor sem-quebra">
+            <strong>{{ reserva.valorTotal | currency }}</strong>
+            <small *ngIf="reserva.status === 'CANCELADA'">multa {{ reserva.valorMulta | currency }}</small>
+          </td>
+          <td>
+            <span class="etiqueta" [class.cancelada]="reserva.status === 'CANCELADA'">
+              {{ reserva.status === 'AGENDADA' ? 'Agendada' : 'Cancelada' }}
+            </span>
+          </td>
+          <td>
+            <ng-container *ngIf="reserva.status === 'AGENDADA'">
+              <div class="acoes" *ngIf="reserva.id !== idReservaConfirmandoCancelamento">
+                <button pButton type="button" class="botao-mini" label="Editar" (click)="editarReserva(reserva)"></button>
+                <button pButton type="button" class="botao-mini perigo" label="Cancelar"
+                  (click)="cancelarReserva(reserva)"></button>
+              </div>
+              <div class="acoes" *ngIf="reserva.id === idReservaConfirmandoCancelamento">
+                <span class="pergunta">Cancelar reserva?</span>
+                <button pButton type="button" class="botao-mini perigo" label="Sim, cancelar"
+                  (click)="confirmarCancelamento(reserva)"></button>
+                <button pButton type="button" class="botao-mini" label="Não" (click)="desistirDoCancelamento()"></button>
+              </div>
+            </ng-container>
+          </td>
+        </tr>
+      </ng-template>
+      <ng-template pTemplate="emptymessage">
+        <tr>
+          <td colspan="5" class="dica">Nenhuma reserva encontrada.</td>
+        </tr>
+      </ng-template>
+    </p-table>
+  </section>
+</div>
+
